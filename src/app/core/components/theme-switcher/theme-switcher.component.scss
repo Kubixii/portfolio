@@ -1,0 +1,90 @@
+@use '_images.scss' as images;
+
+$toggle-height: 32px;
+$toggle-width: calc($toggle-height * 1);
+
+.toggle-wrapper {
+  display: flex;
+  justify-content: center;
+  width: calc($toggle-width + 2 * ($toggle-height / 2));
+  cursor: pointer;
+
+  clip-path: inset(0 round $toggle-height);
+  background-color: #f7af05;
+
+  transition: background-color 0.15s ease-in;
+
+  &--dark {
+    background-color: #40729c;
+  }
+}
+
+.center {
+  height: $toggle-height;
+  width: $toggle-width;
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.edge {
+  position: absolute;
+  height: $toggle-height;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  z-index: 10;
+
+  &--left {
+    left: - calc($toggle-height / 2);
+  }
+
+  &--right {
+    right: - calc($toggle-height / 2);
+  }
+}
+
+.indicator {
+  height: calc($toggle-height * 0.85);
+  left: - calc($toggle-height / 2 - calc($toggle-height / 10));
+  right: 0;
+  background-color: var(--theme-switcher);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition:
+    left 0.15s ease-in,
+    right 0.15s ease-in,
+    background-color 0.1s ease-in;
+
+  img {
+    display: block;
+  }
+
+  &--right {
+    transition:
+      left 0.15s ease-in,
+      right 0.15s ease-in;
+    left: calc($toggle-height / 2 + 2px);
+    right: - calc($toggle-height / 2 - 2px);
+  }
+
+  &-image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-surface--hover);
+
+    mask: url(images.$img-sun) no-repeat center / 70%;
+    -webkit-mask: url(images.$img-sun) no-repeat center / 70%;
+
+    &--right {
+      mask: url(images.$img-moon) no-repeat center / 70%;
+      -webkit-mask: url(images.$img-moon) no-repeat center / 70%;
+    }
+  }
+}

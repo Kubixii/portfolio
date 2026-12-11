@@ -1,0 +1,10 @@
+<po-dropdown
+  [items]="availableLangs()"
+  [currentValue]="currentLang()"
+  [hasMinWidth]="false"
+  (onChangeValue)="changeLang($event)"
+>
+  <ng-template #row let-row>
+    {{ row.label }}
+  </ng-template>
+</po-dropdown>

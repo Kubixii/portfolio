@@ -1,0 +1,18 @@
+@use 'fonts' as fonts;
+
+:host {
+  position: sticky;
+  top: 12px;
+}
+
+.content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.name {
+  font-size: x-large;
+  @include fonts.font-jetbrains-mono(600);
+}

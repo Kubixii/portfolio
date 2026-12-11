@@ -1,0 +1,22 @@
+@if (mode() === 'list') {
+  <po-dropdown
+    [items]="availableThemes()"
+    [currentValue]="currentTheme()"
+    (onChangeValue)="changeTheme($event)"
+  >
+    <ng-template #row let-row>
+      {{ row.label }}
+    </ng-template>
+  </po-dropdown>
+} @else {
+  @let darkTheme = isDarkTheme();
+  <div class="toggle-wrapper" [class.toggle-wrapper--dark]="darkTheme" (click)="toggleTheme()">
+    <div class="center">
+      <div class="edge edge--left"></div>
+      <div class="edge edge--right"></div>
+      <div class="edge indicator" [class.indicator--right]="darkTheme">
+        <div class="indicator-image" [class.indicator-image--right]="darkTheme"></div>
+      </div>
+    </div>
+  </div>
+}

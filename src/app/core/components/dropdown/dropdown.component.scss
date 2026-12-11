@@ -1,0 +1,108 @@
+@use 'fonts.scss' as fonts;
+@use '_images.scss' as images;
+
+.list-wrapper {
+  @include fonts.font-inter(500);
+  text-transform: uppercase;
+  position: relative;
+
+  font-size: 0.9em;
+  width: fit-content;
+  user-select: none;
+
+  &--min-width {
+    min-width: 100px;
+  }
+}
+
+.current-selection {
+  border: solid var(--border) 2px;
+  background-color: var(--bg-surface);
+  border-radius: 3px;
+  display: flex;
+  justify-content: space-between;
+  vertical-align: baseline;
+  gap: 8px;
+  padding: 0.5em 0.8em;
+  cursor: pointer;
+  z-index: 2;
+
+  .arrow {
+    display: block;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+
+    mask: url(images.$img-caret-down) no-repeat center / contain;
+    -webkit-mask: url(images.$img-caret-down) no-repeat center / contain;
+  }
+
+  &--opened {
+    border-radius: 3px 3px 0 0;
+  }
+
+  &:hover {
+    background-color: var(--input-selected);
+  }
+}
+
+.list-dropdown {
+  z-index: 20;
+  background-color: var(--bg-surface);
+  width: calc(100% - 4px);
+  top: 100%;
+  height: auto;
+  position: absolute;
+  border: solid var(--border) 2px;
+  border-top: none;
+  border-radius: 0 0 3px 3px;
+
+  p {
+    display: block;
+    cursor: pointer;
+    padding: 0.6em 0.8em;
+
+    &:hover {
+      background-color: var(--input-selected);
+    }
+  }
+}
+
+.dropdown-enter {
+  animation: dropdownIn 150ms ease-out;
+}
+
+.dropdown-leave {
+  animation: dropdownOut 120ms ease-in;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dropdownOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  pointer-events: none;
+}

@@ -1,0 +1,26 @@
+@let dropdownOpened = isOpened();
+<div class="list-wrapper" [class.list-wrapper--min-width]="hasMinWidth()">
+  <div
+    class="current-selection"
+    [class.current-selection--opened]="dropdownOpened"
+    (click)="toggleDropdown()"
+  >
+    <p>{{ currentValue() }}</p>
+    <div class="arrow"></div>
+  </div>
+  @if (dropdownOpened) {
+    <div class="list-dropdown" animate.enter="dropdown-enter" animate.leave="dropdown-leave">
+      @for (item of items(); track item) {
+        <p (click)="changeValue(item)">
+          <ng-container
+            *ngTemplateOutlet="listRowTemplate(); context: { $implicit: item, index: $index }"
+          ></ng-container>
+        </p>
+      }
+    </div>
+  }
+</div>
+
+@if (dropdownOpened) {
+  <div class="backdrop"></div>
+}

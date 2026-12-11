@@ -2,8 +2,11 @@
   "name": "portfolio",
   "version": "0.0.0",
   "scripts": {
+    "generate:images": "node scripts/generate-images.js",
+    "watch:images": "node scripts/generate-images.js --watch",
+    "prebuild": "npm run generate:images",
     "ng": "ng",
-    "start": "ng serve",
+    "start": "concurrently --kill-others --names \"WATCHER,NG-SERVE\" --prefix-colors \"bgBlue.bold,bgGreen.bold\" \"npm run watch:images\" \"ng serve\"",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
@@ -24,6 +27,7 @@
     "@angular/build": "^21.2.19",
     "@angular/cli": "^21.2.19",
     "@angular/compiler-cli": "^21.2.0",
+    "concurrently": "^10.1.0",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",
