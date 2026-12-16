@@ -1,7 +1,7 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { AboutMeTabs, AnimationClasses } from './about-me.types';
+import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { aboutMeIcons, jobExperience } from './about.me.const';
 
-import { AboutMeTabs } from './about-me.types';
 import { JobExperienceComponent } from './job-experience/job-experience.component';
 import { TranslationService } from '../../core/services/translation/translation.service';
 
@@ -21,6 +21,8 @@ export class AboutMeComponent {
 
   readonly jobExperience = jobExperience;
 
+  readonly animationClasses = signal<AnimationClasses | null>(null);
+
   readonly tabs = computed(() =>
     (Object.entries(this._i18n().aboutMe.tabs) as [AboutMeTabs, string][]).map(([type, label]) => ({
       type,
@@ -28,6 +30,21 @@ export class AboutMeComponent {
       icon: aboutMeIcons[type],
     })),
   );
+
+  constructor() {
+    afterNextRender(() => {
+      this.animationClasses.set({
+        aboutMe: {
+          enter: 'slide-in-to-right',
+          leave: 'slide-out-to-left',
+        },
+        experience: {
+          enter: 'slide-in-to-left',
+          leave: 'slide-out-to-right',
+        },
+      });
+    });
+  }
 
   selectTab(tab: AboutMeTabs): void {
     this.selectedTab.set(tab);

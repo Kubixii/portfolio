@@ -4,3 +4,14 @@ export enum AboutMeTabs {
 }
 
 export type AboutMeTabIcon = Record<AboutMeTabs, string>;
+
+export interface AnimationClasses {
+  aboutMe: {
+    enter: string;
+    leave: string;
+  };
+  experience: {
+    enter: string;
+    leave: string;
+  };
+}

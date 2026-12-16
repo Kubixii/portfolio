@@ -3,5 +3,17 @@
     cornerRadius: 6,
   }"
 >
-  footer
+  <div class="content">
+    @let mail = 'fkuba.171@gmail.com';
+    @let linkedin = 'https://www.linkedin.com/in/jakubfilipek-dev/';
+    @let github = 'https://github.com/Kubixii';
+
+    <div class="email">
+      <a [href]="'mailto:' + mail">{{ mail }}</a>
+    </div>
+    <div class="links">
+      <a [href]="linkedin" target="_blank">LinkedIn</a>
+      <a [href]="github" target="_blank">GitHub</a>
+    </div>
+  </div>
 </po-block>

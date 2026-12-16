@@ -1,10 +1,12 @@
 @let i18n = _i18n();
+@let classes = animationClasses();
+
 @switch (selectedTab()) {
   @case (aboutMeTabs.SUMMARY) {
     <div
       class="summary"
-      [animate.enter]="'slide-in-to-right'"
-      [animate.leave]="'slide-out-to-left'"
+      [animate.enter]="classes?.aboutMe?.enter ?? ''"
+      [animate.leave]="classes?.aboutMe?.leave ?? ''"
     >
       <h1>{{ i18n.aboutMe.summary.title }}</h1>
 
@@ -16,8 +18,8 @@
   @case (aboutMeTabs.JOB_EXPERIENCE) {
     <div
       class="experience"
-      [animate.enter]="'slide-in-to-left'"
-      [animate.leave]="'slide-out-to-right'"
+      [animate.enter]="classes?.experience?.enter ?? ''"
+      [animate.leave]="classes?.experience?.leave ?? ''"
     >
       @for (exp of jobExperience; track $index) {
         <po-job-experience [experience]="exp" />

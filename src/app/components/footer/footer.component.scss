@@ -1,0 +1,18 @@
+.content {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+a,
+a:active,
+a:visited {
+  color: var(--font-color);
+  text-decoration: underline;
+  letter-spacing: 0.05em;
+}
+
+.links {
+  display: flex;
+  gap: 12px;
+}
