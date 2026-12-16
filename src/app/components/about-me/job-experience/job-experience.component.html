@@ -1,0 +1,39 @@
+@let data = experience();
+@let expanded = isExpanded();
+@let interacted = hasInteracted();
+
+<div class="meta">
+  <div>
+    <p>
+      <span>{{ data.startAt | date: 'MM.yyyy' }} - {{ data.endAt | date: 'MM.yyyy' }}</span>
+    </p>
+  </div>
+
+  <div>
+    <p>{{ data.company }}</p>
+  </div>
+
+  <div>
+    <p>{{ data.location }}</p>
+  </div>
+</div>
+
+<div class="summary" [innerHTML]="summaryHtml()"></div>
+
+<div
+  class="expand-container"
+  [class.expand]="interacted && expanded"
+  [class.shrink]="interacted && !expanded"
+>
+  <div class="expand-interact-area" (click)="toggleExpand()">
+    <div class="expand-button">
+      <img
+        [src]="images.CHEVRON_COMPACT_UP"
+        alt="Expand"
+        [class.expand-button--expanded]="expanded"
+      />
+    </div>
+  </div>
+
+  <div class="description" [innerHTML]="descriptionHtml()"></div>
+</div>

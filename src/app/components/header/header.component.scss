@@ -1,5 +1,3 @@
-@use 'fonts' as fonts;
-
 :host {
   position: sticky;
   top: 12px;
@@ -10,9 +8,9 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  width: 100%;
 }
 
 .name {
   font-size: x-large;
-  @include fonts.font-jetbrains-mono(600);
 }

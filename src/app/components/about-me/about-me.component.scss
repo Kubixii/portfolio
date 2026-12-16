@@ -1,0 +1,82 @@
+@use './about-me.animations.scss';
+
+:host {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  flex: 1;
+}
+
+.summary {
+  h1 {
+    margin-bottom: 24px;
+  }
+
+  p {
+    line-height: 1.5em;
+  }
+}
+
+.experience {
+  width: 100%;
+}
+
+.tabs-selector {
+  display: flex;
+  gap: 24px;
+  position: absolute;
+  bottom: 12px;
+  width: 100%;
+  justify-content: center;
+  user-select: none;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  justify-content: end;
+  gap: 24px;
+  padding: 24px 16px 12px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease-in;
+
+  &:hover {
+    transition: background-color 0.2s ease-in;
+    background-color: rgba(from var(--bg-surface--hover) r g b / 0.2);
+  }
+
+  .image {
+    height: 20px;
+    position: relative;
+
+    &:before {
+      $dot-size: 16px;
+      content: '';
+      position: absolute;
+      width: 100%;
+      padding: $dot-size;
+      left: -$dot-size;
+      top: -$dot-size;
+      border-radius: 50%;
+      aspect-ratio: 1 / 1;
+      transition: background-color 0.1s linear;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      filter: var(--image-filter);
+      transition: filter 0.1s ease-in;
+    }
+
+    &--selected {
+      &:before {
+        background-color: var(--bg-surface--hover);
+      }
+    }
+  }
+}

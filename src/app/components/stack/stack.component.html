@@ -1,1 +1,14 @@
-<p>stack works!</p>
+@let i18n = _i18n();
+@let selectedLang = _selectedLang();
+
+<h1>{{ i18n.techStack.name }}</h1>
+
+@for (category of techStack; track $index) {
+  <div class="name">{{ category.name[selectedLang] }}</div>
+
+  <div class="pills">
+    @for (technology of category.technologies; track $index) {
+      <div class="pill">{{ technology }}</div>
+    }
+  </div>
+}

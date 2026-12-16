@@ -1,0 +1,19 @@
+.name {
+  font-weight: 500;
+  font-size: larger;
+  margin-top: 24px;
+}
+
+.pills {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pill {
+  background-color: var(--bg-surface--hover);
+  border-radius: 8px;
+  padding: 4px 12px;
+}

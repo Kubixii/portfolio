@@ -1,1 +1,43 @@
-<p>about-me works!</p>
+@let i18n = _i18n();
+@switch (selectedTab()) {
+  @case (aboutMeTabs.SUMMARY) {
+    <div
+      class="summary"
+      [animate.enter]="'slide-in-to-right'"
+      [animate.leave]="'slide-out-to-left'"
+    >
+      <h1>{{ i18n.aboutMe.summary.title }}</h1>
+
+      <p>
+        {{ i18n.aboutMe.summary.desc }}
+      </p>
+    </div>
+  }
+  @case (aboutMeTabs.JOB_EXPERIENCE) {
+    <div
+      class="experience"
+      [animate.enter]="'slide-in-to-left'"
+      [animate.leave]="'slide-out-to-right'"
+    >
+      @for (exp of jobExperience; track $index) {
+        <po-job-experience [experience]="exp" />
+      }
+    </div>
+  }
+  @default {
+    <p>{{ i18n.aboutMe.noTabSelected }}</p>
+  }
+}
+
+<div class="tabs-selector">
+  @for (tab of tabs(); track tab.type) {
+    <div class="tab" (click)="selectTab(tab.type)">
+      <div class="image" [class.image--selected]="selectedTab() === tab.type">
+        <img [src]="tab.icon" [alt]="tab.label" />
+      </div>
+      <div class="title">
+        {{ tab.label }}
+      </div>
+    </div>
+  }
+</div>

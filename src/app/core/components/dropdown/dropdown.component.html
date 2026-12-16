@@ -6,7 +6,7 @@
     (click)="toggleDropdown()"
   >
     <p>{{ currentValue() }}</p>
-    <div class="arrow"></div>
+    <div class="arrow" [class.arrow--opened]="dropdownOpened"></div>
   </div>
   @if (dropdownOpened) {
     <div class="list-dropdown" animate.enter="dropdown-enter" animate.leave="dropdown-leave">

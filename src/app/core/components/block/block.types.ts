@@ -4,4 +4,6 @@ type CornerRadiusType = (typeof CornerRadius)[number];
 
 export interface BlockConfig {
   cornerRadius: CornerRadiusType;
+  isSquare?: boolean;
+  fillHeight?: boolean;
 }

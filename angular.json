@@ -45,7 +45,7 @@
             ],
             "styles": ["src/styles.scss"],
             "stylePreprocessorOptions": {
-              "includePaths": ["src/app/fonts/", "src/app/core/styles"]
+              "includePaths": ["src/app/core/styles"]
             }
           },
           "configurations": {

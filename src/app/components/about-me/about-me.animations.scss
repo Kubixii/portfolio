@@ -1,0 +1,56 @@
+@use 'sass:list';
+
+$animation-length: 0.2s;
+$animation-offset: 120%;
+@mixin directional-animation($name, $in-from, $out-to) {
+  @keyframes slide-in-to-#{$name} {
+    from {
+      color: rgba(0, 0, 0, 0.8);
+      position: absolute;
+      width: 100%;
+      transform: translateX($in-from) scale(0.8);
+    }
+    to {
+      position: absolute;
+      width: 100%;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes slide-out-to-#{$name} {
+    from {
+      position: absolute;
+      width: 100%;
+      transform: translateX(0) scale(1);
+    }
+    to {
+      color: rgba(0, 0, 0, 0.8);
+      position: absolute;
+      width: 100%;
+      transform: translateX($out-to) scale(0.8);
+    }
+  }
+
+  .slide-in-to-#{$name} {
+    animation: slide-in-to-#{$name} $animation-length ease-in both;
+  }
+
+  .slide-out-to-#{$name} {
+    animation: slide-out-to-#{$name} $animation-length ease-in both;
+  }
+}
+
+$directions: (
+  'left': (
+    $animation-offset,
+    -$animation-offset,
+  ),
+  'right': (
+    -$animation-offset,
+    $animation-offset,
+  ),
+);
+
+@each $dir, $pair in $directions {
+  @include directional-animation($dir, list.nth($pair, 1), list.nth($pair, 2));
+}

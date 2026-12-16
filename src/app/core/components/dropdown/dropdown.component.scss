@@ -1,8 +1,6 @@
-@use 'fonts.scss' as fonts;
 @use '_images.scss' as images;
 
 .list-wrapper {
-  @include fonts.font-inter(500);
   text-transform: uppercase;
   position: relative;
 
@@ -32,9 +30,14 @@
     width: 16px;
     height: 16px;
     background-color: currentColor;
+    transition: transform 0.15s ease-in-out;
 
     mask: url(images.$img-caret-down) no-repeat center / contain;
     -webkit-mask: url(images.$img-caret-down) no-repeat center / contain;
+
+    &--opened {
+      transform: rotate(180deg);
+    }
   }
 
   &--opened {
